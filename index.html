@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legendary Club Owner — Be the Boss. Win for Real.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --green:#00C47A;
+    --green-dark:#009959;
+    --green-dim:#00C47A22;
+    --bg:#060C0E;
+    --bg2:#0C1517;
+    --bg3:#111C1F;
+    --surface:#162025;
+    --surface2:#1C2830;
+    --text:#F0F4F5;
+    --muted:#7A9BA5;
+    --border:#1E3038;
+    --gold:#F5C842;
+    --gold-dim:#F5C84222;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Barlow',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1rem 2rem;
+    background:linear-gradient(to bottom,rgba(6,12,14,0.95),transparent);
+    backdrop-filter:blur(8px);
+  }
+  .nav-logo{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:900;font-size:1.4rem;letter-spacing:0.05em;
+    color:var(--green);text-decoration:none;text-transform:uppercase;
+  }
+  .nav-logo span{color:var(--text)}
+  .nav-cta{
+    background:var(--green);color:#060C0E;
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.95rem;
+    letter-spacing:0.08em;text-transform:uppercase;
+    padding:0.5rem 1.25rem;border-radius:4px;text-decoration:none;
+    transition:background 0.2s;
+  }
+  .nav-cta:hover{background:#00E58E}
+
+
+  /* HERO SPLIT LAYOUT (Yan Yana Tasarım) */
+.hero-split {
+  display: flex;
+  flex-direction: row;
+  text-align: left;
+  gap: 4rem;
+  padding: 8rem 4rem 4rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-split .hero-content {
+  flex: 1;
+  min-width: 300px;
+}
+
+.hero-split .hero-image {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-split .hero-image img {
+  width: 100%;
+  max-width: 550px; /* Görselin çok devasa olmasını engeller */
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 196, 122, 0.15); /* Temaya uygun yeşil hafif gölge */
+  opacity: 0.9;
+}
+
+/* Sol sütundayken buton ve rozetleri sola daya */
+.hero-split .hero-ctas,
+.hero-split .hero-badges {
+  justify-content: flex-start;
+}
+
+/* MOBİL GÖRÜNÜM (Tablet ve Telefon) */
+@media(max-width: 900px) {
+  .hero-split {
+    flex-direction: column !important;
+    text-align: center !important;
+    padding: 6rem 1.5rem 3rem !important;
+    gap: 3rem;
+  }
+  
+  /* Mobilde her şeyi tekrar ortala */
+  .hero-split .hero-ctas,
+  .hero-split .hero-badges,
+  .hero-split .hero-image {
+    justify-content: center !important;
+  }
+}
+  /* HERO */
+  /*.hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    padding:8rem 2rem 4rem;
+    position:relative;
+    overflow:hidden;
+  }*/
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,196,122,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 80%, rgba(0,196,122,0.06) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:600;font-size:0.85rem;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--green);margin-bottom:1.5rem;
+  }
+  .hero h1{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:900;font-size:clamp(3.5rem,9vw,7.5rem);
+    line-height:0.95;letter-spacing:-0.02em;text-transform:uppercase;
+    margin-bottom:1.5rem;max-width:900px;
+  }
+  .hero h1 .accent{color:var(--green)}
+  .hero-sub{
+    font-size:1.15rem;color:var(--muted);max-width:720px;margin-bottom:2.5rem;
+    line-height:1.7;
+  }
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:3rem}
+  
+  /* BUTTONS WITH ICON SUPPORT */
+  .btn-primary{
+    background:var(--green);color:#060C0E;
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;
+    letter-spacing:0.1em;text-transform:uppercase;
+    padding:0.9rem 2.5rem;border-radius:4px;text-decoration:none;
+    transition:all 0.2s;border:none;cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:0.5rem;
+  }
+  .btn-primary:hover{background:#00E58E;transform:translateY(-1px)}
+  .btn-primary svg {font-size: 1.2em;}
+  
+  .btn-secondary{
+    background:transparent;color:var(--text);
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;
+    letter-spacing:0.1em;text-transform:uppercase;
+    padding:0.9rem 2.5rem;border-radius:4px;text-decoration:none;
+    border:1.5px solid var(--border);transition:all 0.2s;cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:0.5rem;
+  }
+  .btn-secondary:hover{border-color:var(--green);color:var(--green)}
+  
+  .hero-badges{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center}
+  .badge{
+    display:flex;align-items:center;gap:0.5rem;
+    font-size:0.8rem;color:var(--muted);letter-spacing:0.05em;
+  }
+  .badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}
+
+  /* PHONE MOCKUP STRIP */
+  .screenshots{
+    padding:5rem 2rem;
+    overflow:hidden;
+    position:relative;
+  }
+  .screenshots::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:120px;
+    background:linear-gradient(to right,var(--bg),transparent);z-index:2;pointer-events:none;
+  }
+  .screenshots::after{
+    content:'';position:absolute;right:0;top:0;bottom:0;width:120px;
+    background:linear-gradient(to left,var(--bg),transparent);z-index:2;pointer-events:none;
+  }
+  .scroll-track{
+    display:flex;gap:2rem;
+    animation:scrollLeft 30s linear infinite;
+    width:max-content;
+  }
+  .scroll-track:hover{animation-play-state:paused}
+  @keyframes scrollLeft{
+    0%{transform:translateX(0)}
+    100%{transform:translateX(-50%)}
+  }
+  .phone-card{
+    width:220px;flex-shrink:0;
+    border-radius:24px;overflow:hidden;
+    border:2px solid var(--border);
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  }
+  .phone-card img{width:100%;display:block}
+
+  /* SECTION STYLES */
+  section{padding:6rem 2rem}
+  .container{max-width:1100px;margin:0 auto}
+  .section-label{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:600;font-size:0.8rem;letter-spacing:0.25em;text-transform:uppercase;
+    color:var(--green);margin-bottom:0.75rem;
+  }
+  .section-title{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:900;font-size:clamp(2.5rem,5vw,4rem);
+    line-height:1;text-transform:uppercase;letter-spacing:-0.01em;
+    margin-bottom:1rem;
+  }
+  .section-sub{font-size:1.1rem;color:var(--muted);max-width:500px;line-height:1.7}
+
+  /* HOW IT WORKS */
+  .how-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1.5px;background:var(--border);border:1.5px solid var(--border);border-radius:16px;overflow:hidden;
+    margin-top:4rem;
+  }
+  .how-step{
+    background:var(--bg2);padding:2.5rem 2rem;
+    transition:background 0.2s;position:relative;
+  }
+  .how-step:hover{background:var(--bg3)}
+  .step-num{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:900;font-size:4rem;line-height:1;
+    color:var(--green-dim);color:rgba(0,196,122,0.15);
+    position:absolute;top:1.5rem;right:1.5rem;
+  }
+  .step-icon{font-size:2rem;margin-bottom:1rem}
+  .step-title{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:1.4rem;text-transform:uppercase;letter-spacing:0.03em;
+    margin-bottom:0.5rem;
+  }
+  .step-desc{font-size:0.95rem;color:var(--muted);line-height:1.6}
+
+  /* PILLARS / USPs */
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:4rem}
+  .pillar{
+    background:var(--surface);border:1.5px solid var(--border);border-radius:12px;
+    padding:2rem;position:relative;overflow:hidden;transition:border-color 0.2s,transform 0.2s;
+  }
+  .pillar:hover{border-color:var(--green);transform:translateY(-2px)}
+  .pillar::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(to right,var(--green),transparent);
+  }
+  .pillar-icon{width:44px;height:44px;border-radius:8px;background:var(--green-dim);
+    display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.25rem;}
+  .pillar h3{
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.25rem;
+    text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;
+  }
+  .pillar p{font-size:0.95rem;color:var(--muted);line-height:1.6}
+  .pillar .highlight{color:var(--green);font-weight:600}
+
+  /* STATS BAR */
+  .stats-bar{
+    background:var(--surface);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);
+    padding:3rem 2rem;
+  }
+  .stats-inner{
+    max-width:900px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2rem;text-align:center;
+  }
+  .stat-num{
+    font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:3rem;color:var(--green);
+  }
+  .stat-label{font-size:0.85rem;color:var(--muted);letter-spacing:0.05em;text-transform:uppercase;margin-top:0.25rem}
+
+  /* QUIZ */
+  .quiz-wrap{
+    background:var(--surface);border:1.5px solid var(--border);border-radius:16px;
+    padding:2.5rem;margin-top:3rem;position:relative;overflow:hidden;
+  }
+  .quiz-wrap::before{
+    content:'';position:absolute;bottom:0;right:0;
+    width:300px;height:300px;
+    background:radial-gradient(circle,rgba(0,196,122,0.06) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .quiz-header{margin-bottom:2rem}
+  .quiz-progress{
+    display:flex;gap:6px;margin-top:1.5rem;
+  }
+  .progress-pip{
+    flex:1;height:3px;border-radius:2px;
+    background:var(--border);transition:background 0.4s;
+  }
+  .progress-pip.done{background:var(--green)}
+  .progress-pip.active{background:var(--green);opacity:0.5}
+
+  .question-block{display:none}
+  .question-block.active{display:block}
+  .q-text{
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.5rem;
+    line-height:1.3;margin-bottom:1.75rem;
+  }
+  .q-num{color:var(--green);margin-right:0.5rem}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:0.875rem}
+  @media(max-width:600px){.options{grid-template-columns:1fr}}
+  .opt{
+    background:var(--bg2);border:1.5px solid var(--border);border-radius:8px;
+    padding:1rem 1.25rem;cursor:pointer;
+    transition:all 0.15s;text-align:left;
+    font-family:'Barlow',sans-serif;font-size:0.9rem;color:var(--text);line-height:1.5;
+  }
+  .opt:hover{border-color:var(--green);background:var(--surface)}
+  .opt.selected{border-color:var(--green);background:rgba(0,196,122,0.08);color:var(--text)}
+  .opt-key{
+    display:inline-block;
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;
+    color:var(--green);margin-right:0.5rem;letter-spacing:0.05em;
+  }
+
+  /* RESULT */
+  .result-block{display:none;text-align:center;padding:1rem 0}
+  .result-block.active{display:block}
+  .result-tag{
+    display:inline-block;
+    background:rgba(0,196,122,0.12);color:var(--green);
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.85rem;
+    letter-spacing:0.15em;text-transform:uppercase;
+    padding:0.4rem 1rem;border-radius:3px;margin-bottom:1.5rem;
+    border:1px solid rgba(0,196,122,0.3);
+  }
+  .result-title{
+    font-family:'Barlow Condensed',sans-serif;font-weight:900;
+    font-size:clamp(2rem,5vw,3.5rem);text-transform:uppercase;
+    margin-bottom:1rem;line-height:1;
+  }
+  .result-sub{font-size:1rem;color:var(--muted);max-width:500px;margin:0 auto 2rem;line-height:1.7}
+  .result-emoji{font-size:4rem;margin-bottom:1rem;display:block}
+  .result-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .retry-btn{
+    background:transparent;color:var(--muted);
+    font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.9rem;
+    letter-spacing:0.1em;text-transform:uppercase;
+    padding:0.7rem 1.5rem;border-radius:4px;border:1.5px solid var(--border);
+    cursor:pointer;transition:all 0.2s;
+  }
+  .retry-btn:hover{border-color:var(--muted);color:var(--text)}
+
+  /* REWARDS SECTION */
+  .rewards-layout{
+    display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:4rem;
+  }
+  @media(max-width:768px){.rewards-layout{grid-template-columns:1fr}}
+  .leaderboard-mock{
+    background:var(--surface);border:1.5px solid var(--border);border-radius:12px;overflow:hidden;
+  }
+  .lb-header{
+    background:var(--surface2);padding:1rem 1.5rem;
+    display:flex;align-items:center;justify-content:space-between;
+    border-bottom:1px solid var(--border);
+  }
+  .lb-title{
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;
+    text-transform:uppercase;letter-spacing:0.1em;
+  }
+  .lb-badge{
+    background:var(--gold-dim);color:var(--gold);
+    font-size:0.75rem;font-weight:600;letter-spacing:0.05em;
+    padding:0.2rem 0.6rem;border-radius:3px;text-transform:uppercase;
+  }
+  .lb-row{
+    display:flex;align-items:center;gap:1rem;
+    padding:0.875rem 1.5rem;border-bottom:1px solid rgba(30,48,56,0.5);
+    transition:background 0.15s;
+  }
+  .lb-row:last-child{border-bottom:none}
+  .lb-row:hover{background:var(--bg2)}
+  .lb-row.you{background:rgba(0,196,122,0.05);border-left:2px solid var(--green)}
+  .lb-rank{
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;
+    min-width:28px;color:var(--muted);
+  }
+  .lb-rank.gold{color:var(--gold)}
+  .lb-rank.silver{color:#C0C0C0}
+  .lb-rank.bronze{color:#CD7F32}
+  .lb-avatar{
+    width:32px;height:32px;border-radius:50%;
+    background:var(--surface2);display:flex;align-items:center;justify-content:center;
+    font-family:'Barlow Condensed',sans-Butonların yanına SVG formatında App Store ve Google Play ikonlarını ekledim ve hizalamaların düzgün olması için CSS'teki `.btn-primary` sınıfını güncelledim. 
+
+Kodun tamamını kopyalayıp `index.html` dosyana yapıştırabilirsin:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legendary Club Owner — Be the Boss. Win for Real.</title>
+<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+<link href="[https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:wght@400;500;600&display=swap](https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:wght@400;500;600&display=swap)" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --green:#00C47A;
+    --green-dark:#009959;
+    --green-dim:#00C47A22;
+    --bg:#060C0E;
+    --bg2:#0C1517;
+    --bg3:#111C1F;
+    --surface:#162025;
+    --surface2:#1C2830;
+    --text:#F0F4F5;
+    --muted:#7A9BA5;
+    --border:#1E3038;
+    --gold:#F5C842;
+    --gold-dim:#F5C84222;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Barlow',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1rem 2rem;
+    background:linear-gradient(to bottom,rgba(6,12,14,0.95),transparent);
+    backdrop-filter:blur(8px);
+  }
+  .nav-logo{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:900;font-size:1.4rem;letter-spacing:0.05em;
+    color:var(--green);text-decoration:none;text-transform:uppercase;
+  }
+  .nav-logo span{color:var(--text)}
+  .nav-cta{
+    background:var(--green);color:#060C0E;
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.95rem;
+    letter-spacing:0.08em;text-transform:uppercase;
+    padding:0.5rem 1.25rem;border-radius:4px;text-decoration:none;
+    transition:background 0.2s;
+  }
+  .nav-cta:hover{background:#00E58E}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    padding:8rem 2rem 4rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,196,122,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 80%, rgba(0,196,122,0.06) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:600;font-size:0.85rem;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--green);margin-bottom:1.5rem;
+  }
+  .hero h1{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:900;font-size:clamp(3.5rem,9vw,7.5rem);
+    line-height:0.95;letter-spacing:-0.02em;text-transform:uppercase;
+    margin-bottom:1.5rem;max-width:900px;
+  }
+  .hero h1 .accent{color:var(--green)}
+  .hero-sub{
+    font-size:1.15rem;color:var(--muted);max-width:520px;margin-bottom:2.5rem;
+    line-height:1.7;
+  }
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:3rem}
+  .btn-primary{
+    background:var(--green);color:#060C0E;
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;
+    letter-spacing:0.1em;text-transform:uppercase;
+    padding:0.9rem 2.5rem;border-radius:4px;text-decoration:none;
+    transition:all 0.2s;border:none;cursor:pointer;
+    display: inline-flex; align-items: center; gap: 0.5rem; justify-content: center;
+  }
+  .btn-primary svg { width: 20px; height: 20px; fill: currentColor; }
+  .btn-primary:hover{background:#00E58E;transform:translateY(-1px)}
+  .btn-secondary{
+    background:transparent;color:var(--text);
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;
+    letter-spacing:0.1em;text-transform:uppercase;
+    padding:0.9rem 2.5rem;border-radius:4px;text-decoration:none;
+    border:1.5px solid var(--border);transition:all 0.2s;cursor:pointer;
+  }
+  .btn-secondary:hover{border-color:var(--green);color:var(--green)}
+  .hero-badges{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center}
+  .badge{
+    display:flex;align-items:center;gap:0.5rem;
+    font-size:0.8rem;color:var(--muted);letter-spacing:0.05em;
+  }
+  .badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}
+
+  /* PHONE MOCKUP STRIP */
+  .screenshots{
+    padding:5rem 2rem;
+    overflow:hidden;
+    position:relative;
+  }
+  .screenshots::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:120px;
+    background:linear-gradient(to right,var(--bg),transparent);z-index:2;pointer-events:none;
+  }
+  .screenshots::after{
+    content:'';position:absolute;right:0;top:0;bottom:0;width:120px;
+    background:linear-gradient(to left,var(--bg),transparent);z-index:2;pointer-events:none;
+  }
+  .scroll-track{
+    display:flex;gap:2rem;
+    animation:scrollLeft 30s linear infinite;
+    width:max-content;
+  }
+  .scroll-track:hover{animation-play-state:paused}
+  @keyframes scrollLeft{
+    0%{transform:translateX(0)}
+    100%{transform:translateX(-50%)}
+  }
+  .phone-card{
+    width:220px;flex-shrink:0;
+    border-radius:24px;overflow:hidden;
+    border:2px solid var(--border);
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  }
+  .phone-card img{width:100%;display:block}
+
+  /* SECTION STYLES */
+  section{padding:6rem 2rem}
+  .container{max-width:1100px;margin:0 auto}
+  .section-label{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:600;font-size:0.8rem;letter-spacing:0.25em;text-transform:uppercase;
+    color:var(--green);margin-bottom:0.75rem;
+  }
+  .section-title{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:900;font-size:clamp(2.5rem,5vw,4rem);
+    line-height:1;text-transform:uppercase;letter-spacing:-0.01em;
+    margin-bottom:1rem;
+  }
+  .section-sub{font-size:1.1rem;color:var(--muted);max-width:500px;line-height:1.7}
+
+  /* HOW IT WORKS */
+  .how-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1.5px;background:var(--border);border:1.5px solid var(--border);border-radius:16px;overflow:hidden;
+    margin-top:4rem;
+  }
+  .how-step{
+    background:var(--bg2);padding:2.5rem 2rem;
+    transition:background 0.2s;position:relative;
+  }
+  .how-step:hover{background:var(--bg3)}
+  .step-num{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:900;font-size:4rem;line-height:1;
+    color:var(--green-dim);color:rgba(0,196,122,0.15);
+    position:absolute;top:1.5rem;right:1.5rem;
+  }
+  .step-icon{font-size:2rem;margin-bottom:1rem}
+  .step-title{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:1.4rem;text-transform:uppercase;letter-spacing:0.03em;
+    margin-bottom:0.5rem;
+  }
+  .step-desc{font-size:0.95rem;color:var(--muted);line-height:1.6}
+
+  /* PILLARS / USPs */
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:4rem}
+  .pillar{
+    background:var(--surface);border:1.5px solid var(--border);border-radius:12px;
+    padding:2rem;position:relative;overflow:hidden;transition:border-color 0.2s,transform 0.2s;
+  }
+  .pillar:hover{border-color:var(--green);transform:translateY(-2px)}
+  .pillar::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(to right,var(--green),transparent);
+  }
+  .pillar-icon{width:44px;height:44px;border-radius:8px;background:var(--green-dim);
+    display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.25rem;}
+  .pillar h3{
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.25rem;
+    text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;
+  }
+  .pillar p{font-size:0.95rem;color:var(--muted);line-height:1.6}
+  .pillar .highlight{color:var(--green);font-weight:600}
+
+  /* STATS BAR */
+  .stats-bar{
+    background:var(--surface);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);
+    padding:3rem 2rem;
+  }
+  .stats-inner{
+    max-width:900px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2rem;text-align:center;
+  }
+  .stat-num{
+    font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:3rem;color:var(--green);
+  }
+  .stat-label{font-size:0.85rem;color:var(--muted);letter-spacing:0.05em;text-transform:uppercase;margin-top:0.25rem}
+
+  /* QUIZ */
+  .quiz-wrap{
+    background:var(--surface);border:1.5px solid var(--border);border-radius:16px;
+    padding:2.5rem;margin-top:3rem;position:relative;overflow:hidden;
+  }
+  .quiz-wrap::before{
+    content:'';position:absolute;bottom:0;right:0;
+    width:300px;height:300px;
+    background:radial-gradient(circle,rgba(0,196,122,0.06) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .quiz-header{margin-bottom:2rem}
+  .quiz-progress{
+    display:flex;gap:6px;margin-top:1.5rem;
+  }
+  .progress-pip{
+    flex:1;height:3px;border-radius:2px;
+    background:var(--border);transition:background 0.4s;
+  }
+  .progress-pip.done{background:var(--green)}
+  .progress-pip.active{background:var(--green);opacity:0.5}
+
+  .question-block{display:none}
+  .question-block.active{display:block}
+  .q-text{
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.5rem;
+    line-height:1.3;margin-bottom:1.75rem;
+  }
+  .q-num{color:var(--green);margin-right:0.5rem}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:0.875rem}
+  @media(max-width:600px){.options{grid-template-columns:1fr}}
+  .opt{
+    background:var(--bg2);border:1.5px solid var(--border);border-radius:8px;
+    padding:1rem 1.25rem;cursor:pointer;
+    transition:all 0.15s;text-align:left;
+    font-family:'Barlow',sans-serif;font-size:0.9rem;color:var(--text);line-height:1.5;
+  }
+  .opt:hover{border-color:var(--green);background:var(--surface)}
+  .opt.selected{border-color:var(--green);background:rgba(0,196,122,0.08);color:var(--text)}
+  .opt-key{
+    display:inline-block;
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;
+    color:var(--green);margin-right:0.5rem;letter-spacing:0.05em;
+  }
+
+  /* RESULT */
+  .result-block{display:none;text-align:center;padding:1rem 0}
+  .result-block.active{display:block}
+  .result-tag{
+    display:inline-block;
+    background:rgba(0,196,122,0.12);color:var(--green);
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.85rem;
+    letter-spacing:0.15em;text-transform:uppercase;
+    padding:0.4rem 1rem;border-radius:3px;margin-bottom:1.5rem;
+    border:1px solid rgba(0,196,122,0.3);
+  }
+  .result-title{
+    font-family:'Barlow Condensed',sans-serif;font-weight:900;
+    font-size:clamp(2rem,5vw,3.5rem);text-transform:uppercase;
+    margin-bottom:1rem;line-height:1;
+  }
+  .result-sub{font-size:1rem;color:var(--muted);max-width:500px;margin:0 auto 2rem;line-height:1.7}
+  .result-emoji{font-size:4rem;margin-bottom:1rem;display:block}
+  .result-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .retry-btn{
+    background:transparent;color:var(--muted);
+    font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.9rem;
+    letter-spacing:0.1em;text-transform:uppercase;
+    padding:0.7rem 1.5rem;border-radius:4px;border:1.5px solid var(--border);
+    cursor:pointer;transition:all 0.2s;
+  }
+  .retry-btn:hover{border-color:var(--muted);color:var(--text)}
+
+  /* REWARDS SECTION */
+  .rewards-layout{
+    display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:4rem;
+  }
+  @media(max-width:768px){.rewards-layout{grid-template-columns:1fr}}
+  .leaderboard-mock{
+    background:var(--surface);border:1.5px solid var(--border);border-radius:12px;overflow:hidden;
+  }
+  .lb-header{
+    background:var(--surface2);padding:1rem 1.5rem;
+    display:flex;align-items:center;justify-content:space-between;
+    border-bottom:1px solid var(--border);
+  }
+  .lb-title{
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;
+    text-transform:uppercase;letter-spacing:0.1em;
+  }
+  .lb-badge{
+    background:var(--gold-dim);color:var(--gold);
+    font-size:0.75rem;font-weight:600;letter-spacing:0.05em;
+    padding:0.2rem 0.6rem;border-radius:3px;text-transform:uppercase;
+  }
+  .lb-row{
+    display:flex;align-items:center;gap:1rem;
+    padding:0.875rem 1.5rem;border-bottom:1px solid rgba(30,48,56,0.5);
+    transition:background 0.15s;
+  }
+  .lb-row:last-child{border-bottom:none}
+  .lb-row:hover{background:var(--bg2)}
+  .lb-row.you{background:rgba(0,196,122,0.05);border-left:2px solid var(--green)}
+  .lb-rank{
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;
+    min-width:28px;color:var(--muted);
+  }
+  .lb-rank.gold{color:var(--gold)}
+  .lb-rank.silver{color:#C0C0C0}
+  .lb-rank.bronze{color:#CD7F32}
+  .lb-avatar{
+    width:32px;height:32px;border-radius:50%;
+    background:var(--surface2);display:flex;align-items:center;justify-content:center;
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.85rem;color:var(--muted);
+    flex-shrink:0;border:1px solid var(--border);
+  }
+  .lb-name{font-weight:500;font-size:0.9rem;flex:1}
+  .lb-pts{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;color:var(--muted)}
+  .lb-reward{
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.95rem;
+    color:var(--gold);min-width:60px;text-align:right;
+  }
+
+  /* CTA SECTION */
+  .cta-section{
+    text-align:center;padding:8rem 2rem;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,196,122,0.08) 0%, transparent 70%);
+    position:relative;
+  }
+  .cta-section h2{
+    font-family:'Barlow Condensed',sans-serif;font-weight:900;
+    font-size:clamp(3rem,8vw,6rem);text-transform:uppercase;letter-spacing:-0.01em;
+    line-height:0.95;margin-bottom:1.5rem;
+  }
+  .cta-section p{font-size:1.1rem;color:var(--muted);margin-bottom:2.5rem;max-width:420px;margin-left:auto;margin-right:auto;}
+
+  /* FOOTER */
+  footer{
+    background:var(--surface);border-top:1px solid var(--border);
+    padding:2rem;text-align:center;
+    font-size:0.8rem;color:var(--muted);
+  }
+
+  /* ANIMATIONS */
+  .fade-up{
+    opacity:0;transform:translateY(24px);
+    transition:opacity 0.6s ease,transform 0.6s ease;
+  }
+  .fade-up.visible{opacity:1;transform:translateY(0)}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    nav{padding:1rem}
+    .nav-logo{font-size:1.1rem}
+    section{padding:4rem 1.25rem}
+    .hero{padding:6rem 1.25rem 3rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><span>Legendary</span> Club<span style="color:var(--green)">.</span></a>
+  <a class="nav-cta" href="#quiz">Take the Quiz</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero hero-split">
+  
+  <!-- Sol: Metin İçeriği -->
+  <div class="hero-content">
+    <p class="hero-eyebrow">The mobile football management game</p>
+    <h1>You Don't<br>Just <span class="accent">Watch</span><br>Football.</h1>
+    <p class="hero-sub">Welcome to Legendary Club Owner. No luck, no pay-to-win. Your decisions determine the outcome against real players using real football data.</p>
+    <div class="hero-ctas">
+      <a href="#quiz" class="btn-primary">What kind of manager are you?</a>
+      <a href="#how" class="btn-secondary">See how it works</a>
+    </div>
+    <div class="hero-badges">
+      <span class="badge"><span class="badge-dot"></span>No pay-to-win</span>
+      <span class="badge"><span class="badge-dot"></span>Real cash rewards</span>
+      <span class="badge"><span class="badge-dot"></span>Skill-based only</span>
+    </div>
+  </div>
+
+  <!-- Sağ: İllüstrasyon / Yapay Zeka Görseli -->
+  <div class="hero-image">
+    <img src="hero-illustration.svg" alt="Tactical pitch view">
+  </div>
+
+</section>
+
+<!-- SCREENSHOT STRIP -->
+<div class="screenshots">
+  <div class="scroll-track" id="scrollTrack">
+    <!-- populated by JS -->
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">90 min</div>
+      <div class="stat-label">Full simulated matches</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Skill-based outcomes</div>
+    </div>
+    <div>
+      <div class="stat-num">£0</div>
+      <div class="stat-label">Cost to compete</div>
+    </div>
+    <div>
+      <div class="stat-num">Real</div>
+      <div class="stat-label">Cash on the leaderboard</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <p class="section-label fade-up">How it works</p>
+    <h2 class="section-title fade-up">Four moves.<br>One champion.</h2>
+    <div class="how-grid fade-up">
+      <div class="how-step">
+        <span class="step-num">01</span>
+        <div class="step-icon">🏗️</div>
+        <div class="step-title">Build your club</div>
+        <p class="step-desc">Upgrade your stadium, scouting network, and training ground. Your city grows as your club grows.</p>
+      </div>
+      <div class="how-step">
+        <span class="step-num">02</span>
+        <div class="step-icon">🃏</div>
+        <div class="step-title">Collect your squad</div>
+        <p class="step-desc">Scout and collect player cards — no luck, no gacha. Your best XI is built through smart decisions.</p>
+      </div>
+      <div class="how-step">
+        <span class="step-num">03</span>
+        <div class="step-icon">♟️</div>
+        <div class="step-title">Set your tactics</div>
+        <p class="step-desc">Pick your formation. Set your pressing lines. Exploit your opponent's weaknesses with real football data.</p>
+      </div>
+      <div class="how-step">
+        <span class="step-num">04</span>
+        <div class="step-icon">🏆</div>
+        <div class="step-title">Compete and earn</div>
+        <p class="step-desc">Weekly leagues against real managers. Every position on the leaderboard pays out — real money.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USPs / PILLARS -->
+<section style="padding-top:0">
+  <div class="container">
+    <p class="section-label fade-up">Why it's different</p>
+    <h2 class="section-title fade-up">No gambling.<br>No pay-to-win.<br>Just football.</h2>
+    <div class="pillars">
+      <div class="pillar fade-up">
+        <div class="pillar-icon">🧠</div>
+        <h3>Pure skill</h3>
+        <p>Every result is determined by your decisions — transfers, tactics, training. <span class="highlight">No random draws. No luck mechanics.</span> If you win, you earned it.</p>
+      </div>
+      <div class="pillar fade-up">
+        <div class="pillar-icon">💰</div>
+        <h3>Free to win</h3>
+        <p>In-app purchases are cosmetic only. <span class="highlight">The biggest spender doesn't win — the best manager does.</span> Always has been, always will be.</p>
+      </div>
+      <div class="pillar fade-up">
+        <div class="pillar-icon">📊</div>
+        <h3>Real match data</h3>
+        <p>Our simulation engine runs full 90-minute matches using <span class="highlight">real football performance data.</span> Not vibes — actual stats.</p>
+      </div>
+      <div class="pillar fade-up">
+        <div class="pillar-icon">💵</div>
+        <h3>Real rewards</h3>
+        <p>Verified players earn <span class="highlight">real cash based on seasonal ranking.</span> Hit the leaderboard, get paid. Simple as that.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE QUIZ -->
+<section id="quiz" style="padding-top:2rem">
+  <div class="container">
+    <p class="section-label fade-up">Know yourself</p>
+    <h2 class="section-title fade-up">What kind of<br>manager are you?</h2>
+    <p class="section-sub fade-up" style="margin-bottom:0">Three scenarios. No right answer. Find out where your edge is.</p>
+
+    <div class="quiz-wrap fade-up">
+      <div class="quiz-header">
+        <div class="quiz-progress">
+          <div class="progress-pip active" id="pip0"></div>
+          <div class="progress-pip" id="pip1"></div>
+          <div class="progress-pip" id="pip2"></div>
+        </div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="question-block active" id="q0">
+        <p class="q-text"><span class="q-num">01 /</span> The biggest match of the season. Your toughest opponent. What do you tell the dressing room?</p>
+        <div class="options">
+          <button class="opt" onclick="pick(0,'A')">
+            <span class="opt-key">A —</span>Their left back is slow turning. Their right wingers don't track back. We go right all game and break them down.
+          </button>
+          <button class="opt" onclick="pick(0,'B')">
+            <span class="opt-key">B —</span>This badge, this ground, these fans — they deserve everything you have tonight. Leave it all on the pitch.
+          </button>
+          <button class="opt" onclick="pick(0,'C')">
+            <span class="opt-key">C —</span>Forget who we're playing. We play our game, our system. We impose ourselves on them, not the other way around.
+          </button>
+          <button class="opt" onclick="pick(0,'D')">
+            <span class="opt-key">D —</span>Beautiful football can wait. We defend deep, hit them on the counter, and walk away with the three points.
+          </button>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-block" id="q1">
+        <p class="q-text"><span class="q-num">02 /</span> Your best player has been lazy in training and ignoring your tactical instructions. What happens?</p>
+        <div class="options">
+          <button class="opt" onclick="pick(1,'A')">
+            <span class="opt-key">A —</span>I pull out the whiteboard. Show him exactly where he's breaking the shape and what it's costing us statistically.
+          </button>
+          <button class="opt" onclick="pick(1,'B')">
+            <span class="opt-key">B —</span>Coffee in my office. I listen first. He's a person, not a robot — once I know what's going on, we fix it together.
+          </button>
+          <button class="opt" onclick="pick(1,'C')">
+            <span class="opt-key">C —</span>Dropped. No negotiation. No one is bigger than the system — not even our best player.
+          </button>
+          <button class="opt" onclick="pick(1,'D')">
+            <span class="opt-key">D —</span>If he scores on Saturday, I didn't see anything. If he doesn't, we'll have a very different conversation on Monday.
+          </button>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-block" id="q2">
+        <p class="q-text"><span class="q-num">03 /</span> 80th minute. You're 1-0 up. The opposition is piling on the pressure. What's your move?</p>
+        <div class="options">
+          <button class="opt" onclick="pick(2,'A')">
+            <span class="opt-key">A —</span>I watch their shape. Their new sub changes things — so I change our positioning to neutralise it.
+          </button>
+          <button class="opt" onclick="pick(2,'B')">
+            <span class="opt-key">B —</span>I'm on the touchline screaming. Get the crowd rocking. My team needs to feel that energy from me right now.
+          </button>
+          <button class="opt" onclick="pick(2,'C')">
+            <span class="opt-key">C —</span>Stay calm. Keep the ball. Trust the system — we've drilled for exactly this moment.
+          </button>
+          <button class="opt" onclick="pick(2,'D')">
+            <span class="opt-key">D —</span>Striker off, extra centre-back on. We park the bus and grind this out. One nil wins the league.
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div class="result-block" id="result">
+        <span class="result-emoji" id="r-emoji">🏆</span>
+        <div class="result-tag" id="r-tag">Your manager type</div>
+        <h3 class="result-title" id="r-title">The Architect</h3>
+        <p class="result-sub" id="r-desc">Your description here.</p>
+        
+        <p class="section-label" style="margin-top: 2rem;">Prove it on the pitch</p>
+        <div class="result-actions">
+          <a href="[https://apps.apple.com/tr/app/efsane-ba%C5%9Fkan/id6743401408](https://apps.apple.com/tr/app/efsane-ba%C5%9Fkan/id6743401408)" target="_blank" class="btn-primary" style="font-size:0.95rem">
+            <svg viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            App Store
+          </a>
+          <a href="[https://play.google.com/store/apps/details?id=com.nosurrenderstudio.efsanebaskan](https://play.google.com/store/apps/details?id=com.nosurrenderstudio.efsanebaskan)" target="_blank" class="btn-primary" style="font-size:0.95rem">
+            <svg viewBox="0 0 512 512"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
+            Google Play
+          </a>
+        </div>
+        <div style="margin-top: 1.5rem;">
+            <button class="retry-btn" onclick="resetQuiz()">Retake the quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REWARDS / LEADERBOARD -->
+<section>
+  <div class="container">
+    <div class="rewards-layout">
+      <div class="fade-up">
+        <p class="section-label">Real rewards</p>
+        <h2 class="section-title">The table<br>pays out.</h2>
+        <p style="color:var(--muted);line-height:1.7;margin-bottom:1.5rem;">Every manager on the seasonal leaderboard earns real cash. The higher you finish, the more you take home. No catches, no lottery — just rankings.</p>
+        
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        </div>
+      </div>
+      <div class="leaderboard-mock fade-up">
+        <div class="lb-header">
+          <span class="lb-title">Season 12 — Week 7</span>
+          <span class="lb-badge">Live</span>
+        </div>
+        <div class="lb-row">
+          <span class="lb-rank gold">1</span>
+          <div class="lb-avatar">MK</div>
+          <span class="lb-name">ManCity_Kev</span>
+          <span class="lb-pts">2,841 pts</span>
+          <span class="lb-reward">£500</span>
+        </div>
+        <div class="lb-row">
+          <span class="lb-rank silver">2</span>
+          <div class="lb-avatar">SF</div>
+          <span class="lb-name">Sir_Fergie99</span>
+          <span class="lb-pts">2,790 pts</span>
+          <span class="lb-reward">£250</span>
+        </div>
+        <div class="lb-row">
+          <span class="lb-rank bronze">3</span>
+          <div class="lb-avatar">TL</div>
+          <span class="lb-name">TacticaLion</span>
+          <span class="lb-pts">2,744 pts</span>
+          <span class="lb-reward">£100</span>
+        </div>
+        <div class="lb-row">
+          <span class="lb-rank">4</span>
+          <div class="lb-avatar">BG</div>
+          <span class="lb-name">BluGaffer_7</span>
+          <span class="lb-pts">2,701 pts</span>
+          <span class="lb-reward">£75</span>
+        </div>
+        <div class="lb-row you">
+          <span class="lb-rank" style="color:var(--green)">5</span>
+          <div class="lb-avatar" style="border-color:var(--green);color:var(--green)">YO</div>
+          <span class="lb-name" style="color:var(--green)">You ✦</span>
+          <span class="lb-pts">2,688 pts</span>
+          <span class="lb-reward" style="color:var(--green)">£50</span>
+        </div>
+        <div class="lb-row">
+          <span class="lb-rank">6</span>
+          <div class="lb-avatar">WF</div>
+          <span class="lb-name">WembleyFC</span>
+          <span class="lb-pts">2,612 pts</span>
+          <span class="lb-reward">£25</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="fade-up">Your club won't build <span style="color:var(--green)">itself.</span></h2>
+    <p class="fade-up">Free to download. Free to compete. Real money for the best managers.</p>
+    <div class="hero-ctas fade-up" style="margin:2rem">
+      <a href="[https://apps.apple.com/tr/app/efsane-ba%C5%9Fkan/id6743401408](https://apps.apple.com/tr/app/efsane-ba%C5%9Fkan/id6743401408)" target="_blank" class="btn-primary">
+        <svg viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+        App Store
+      </a>
+      <a href="[https://play.google.com/store/apps/details?id=com.nosurrenderstudio.efsanebaskan](https://play.google.com/store/apps/details?id=com.nosurrenderstudio.efsanebaskan)" target="_blank" class="btn-primary">
+        <svg viewBox="0 0 512 512"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
+        Google Play
+      </a>
+    </div>
+    <div class="hero-badges">
+      <span class="badge"><span class="badge-dot"></span>iOS &amp; Android</span>
+      <span class="badge"><span class="badge-dot"></span>No card required</span>
+      <span class="badge"><span class="badge-dot"></span>Start in 60 seconds</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 No Surrender Studio · Legendary Club Owner · <a href="#" style="color:var(--green);text-decoration:none">Privacy</a> · <a href="#" style="color:var(--green);text-decoration:none">Terms</a></p>
+</footer>
+
+<script>
+const IMGS = [
+  'efsane.webp',
+  'efsane2.webp',
+  'efsane3.webp',
+  'efsane4.webp',
+  'efsane5.webp'
+];
+
+// Build scroll strip (duplicate for seamless loop)
+const track = document.getElementById('scrollTrack');
+[...IMGS,...IMGS].forEach(src => {
+  const card = document.createElement('div');
+  card.className = 'phone-card';
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = 'Legendary Club Owner screenshot';
+  img.loading = 'lazy';
+  card.appendChild(img);
+  track.appendChild(card);
+});
+
+// QUIZ LOGIC
+const answers = [null, null, null];
+let currentQ = 0;
+
+const RESULTS = {
+  A: {
+    emoji: '♟️',
+    tag: 'Pep\'s Way',
+    title: 'The Tactical Mastermind',
+    desc: 'You see the game like a chessboard. You rely purely on intellect, analysis, and breaking the opponent down geometrically. A true tactical genius.'
+  },
+  B: {
+    emoji: '🔥',
+    tag: 'Klopp\'s Energy',
+    title: 'The Inspiring Motivator',
+    desc: 'You win hearts before you win matches. You manage player psychology perfectly, turning your squad into an unbreakable, high-energy family.'
+  },
+  C: {
+    emoji: '⚙️',
+    tag: 'Bielsa\'s Machine',
+    title: 'The System Purist',
+    desc: 'No one is bigger than the system. You demand absolute discipline and adherence to your philosophy. Your team is a perfectly calibrated machine.'
+  },
+  D: {
+    emoji: '🎯',
+    tag: 'Jose\'s Masterclass',
+    title: 'The Pragmatic Winner',
+    desc: 'Beautiful football doesn\'t matter; the scoreboard does. You know how to win ugly, park the bus when needed, and walk away with the trophy.'
+  },
+  AB: {
+    emoji: '🌟',
+    tag: 'The Hybrid',
+    title: 'The Culture Architect',
+    desc: 'You defy categorization. Both a tactical genius and a leader who inspires. You establish a great playing identity while touching the hearts of your players.'
+  },
+  AC: {
+    emoji: '🤖',
+    tag: 'Tuchel\'s Blueprint',
+    title: 'The Analytical Machine',
+    desc: 'No room for emotion in your management. You are completely logic, data, and result-oriented. You mathematically solve the opponent.'
+  },
+  AD: {
+    emoji: '👑',
+    tag: 'Ancelotti\'s Calm',
+    title: 'The Charismatic King',
+    desc: 'You don\'t believe in rigid systems; you are highly flexible. You understand star players perfectly and know exactly how to win the big finals.'
+  },
+  BC: {
+    emoji: '⚔️',
+    tag: 'Simeone\'s Army',
+    title: 'The Iron General',
+    desc: 'An authority who rules with an iron fist but fairness. You make players fight for every inch on the pitch and win ugly when necessary.'
+  },
+  BD: {
+    emoji: '🦁',
+    tag: 'Fergie\'s Time',
+    title: 'The Club Legend',
+    desc: 'You\'re a fierce competitor and a legendary man-manager. You know exactly when to motivate and when to give them the hairdryer treatment.'
+  },
+  CD: {
+    emoji: '🛡️',
+    tag: 'Conte\'s Wall',
+    title: 'The Defensive Maestro',
+    desc: 'Your opponents dread playing against you. You build systems that don\'t crack, and you protect your lead with absolute defensive perfection.'
+  }
+};
+
+function pick(qIdx, choice) {
+  answers[qIdx] = choice;
+  const block = document.getElementById('q' + qIdx);
+  block.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
+  const opts = block.querySelectorAll('.opt');
+  const idx = ['A','B','C','D'].indexOf(choice);
+  if(opts[idx]) opts[idx].classList.add('selected');
+  
+  // Update progress
+  document.getElementById('pip' + qIdx).classList.add('done');
+  
+  setTimeout(() => {
+    if(qIdx < 2) {
+      block.classList.remove('active');
+      currentQ = qIdx + 1;
+      const next = document.getElementById('q' + currentQ);
+      next.classList.add('active');
+      if(currentQ < 3) {
+        const pip = document.getElementById('pip' + currentQ);
+        if(pip) { pip.classList.remove('done'); pip.classList.add('active'); }
+      }
+    } else {
+      showResult();
+    }
+  }, 350);
+}
+
+function showResult() {
+  document.getElementById('q2').classList.remove('active');
+  document.getElementById('pip2').classList.add('done');
+  
+  // Tally
+  const counts = {A:0,B:0,C:0,D:0};
+  answers.forEach(a => { if(a) counts[a]++ });
+  const max = Math.max(...Object.values(counts));
+  const winners = Object.keys(counts).filter(k => counts[k] === max).sort();
+  
+  let key;
+  if(winners.length === 1) {
+    key = winners[0];
+  } else {
+    key = winners.slice(0,2).join('');
+  }
+  
+  const r = RESULTS[key] || RESULTS['A'];
+  document.getElementById('r-emoji').textContent = r.emoji;
+  document.getElementById('r-tag').textContent = r.tag;
+  document.getElementById('r-title').textContent = r.title;
+  document.getElementById('r-desc').textContent = r.desc;
+  document.getElementById('result').classList.add('active');
+}
+
+function resetQuiz() {
+  answers[0] = answers[1] = answers[2] = null;
+  currentQ = 0;
+  ['q0','q1','q2'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    el.classList.toggle('active', i === 0);
+    el.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
+  });
+  document.getElementById('result').classList.remove('active');
+  ['pip0','pip1','pip2'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    el.classList.remove('done');
+    el.classList.toggle('active', i === 0);
+  });
+}
+
+// Fade-up intersection observer
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+}, {threshold: 0.1});
+document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
