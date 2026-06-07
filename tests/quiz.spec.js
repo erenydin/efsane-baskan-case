@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 test('Manager Quiz end-to-end verification', async ({ page }) => {
   // Projeyi yayınladıktan sonra buradaki URL'i canlı Vercel/Netlify linkinle değiştir.
-  await page.goto('http://127.0.0.1:5500/index.html'); 
+  await page.goto('https://erenydin.github.io/efsane-baskan-case/'); 
 
   // Quizin olduğu bölüme kaydır
   await page.locator('#quiz').scrollIntoViewIfNeeded();
